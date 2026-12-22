@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183326">
+<title>Jenni’s Jólabókaflóð</title>
+<style>
+  :root { color-scheme: light; --wine:#7d1728; --paper:#fff4e4; --pine:#173b2a; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 18px 12px 32px;
+    background: radial-gradient(ellipse at top, #35513b 0, #14291e 72%);
+    color: #2b211b; font-family: Georgia, serif;
+  }
+  main { width: min(100%, 620px); margin: 0 auto; }
+  .poster {
+    position: relative; width: 100%; overflow: hidden;
+    box-shadow: 0 14px 40px #0008; line-height: 0;
+    background: #f8e9d4;
+  }
+  .poster img { display: block; width: 100%; height: auto; }
+  .hotspot {
+    position: absolute; display: block; border: 0; padding: 0;
+    background: transparent; cursor: pointer; border-radius: 999px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hotspot:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #7d1728; }
+  /* Transparent hit areas sit directly over the two buttons in the artwork. */
+  #pronunciation { left: 65%; top: 42.0%; width: 29%; height: 7.7%; }
+  #address { left: 65%; top: 76.0%; width: 29%; height: 5.8%; }
+  .address-panel {
+    display: none; margin: 14px 0 0; padding: 18px 20px;
+    border: 1px solid #d8b990; border-radius: 14px;
+    background: var(--paper); text-align: center; line-height: 1.5;
+    box-shadow: 0 6px 20px #0003;
+  }
+  .address-panel.visible { display: block; }
+  .address-panel strong { color: var(--wine); display: block; margin-bottom: 5px; }
+  .hint { margin: 10px 0 0; color: #f8ead7; text-align: center; font: 13px/1.45 Georgia,serif; }
+  @media (prefers-reduced-motion: no-preference) {
+    .address-panel.visible { animation: reveal .25s ease-out; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="poster" aria-label="Jenni’s Jólabókaflóð invitation">
+    <img src="invitation-poster.png" alt="Jenni’s Jólabókaflóð: an illustrated holiday invitation with a fireplace, books, glowing garland, book exchange details, Saturday January 23, 2027 at 7 PM, and refreshments." />
+    <button class="hotspot" id="pronunciation" type="button" aria-label="Hear Jólabókaflóð pronounced"></button>
+    <button class="hotspot" id="addressButton" type="button" aria-label="Show event address" aria-expanded="false"></button>
+  </div>
+  <audio id="jolabokaflod-audio" preload="auto"><source src="jolabokaflod.mp3" type="audio/mpeg"></audio>
+  <section class="address-panel" id="addressPanel" aria-live="polite">
+    <strong>Event location</strong>
+    <span id="addressText"></span>
+  </section>
+  <p class="hint">Tap “Hear it pronounced” for the Icelandic pronunciation, or “Show Address” for the location.</p>
+</main>
+<script>
+  // Replace this placeholder with the event address before publishing.
+  const EVENT_ADDRESS = "REPLACE THIS WITH THE EVENT ADDRESS";
+
+  const audio = document.getElementById('jolabokaflod-audio');
+  document.getElementById('pronunciation').addEventListener('click', async () => {
+    try { audio.currentTime = 0; await audio.play(); }
+    catch (_) { alert('The pronunciation recording could not be played. Please try again.'); }
+  });
+
+  const addressButton = document.getElementById('addressButton');
+  addressButton.addEventListener('click', () => {
+    document.getElementById('addressText').textContent = EVENT_ADDRESS;
+    document.getElementById('addressPanel').classList.add('visible');
+    addressButton.setAttribute('aria-expanded', 'true');
+    document.getElementById('addressPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+</body>
+</html>
